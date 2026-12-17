@@ -9,7 +9,7 @@ class Quire < Formula
   depends_on "ffmpeg"
 
   def install
-    ldflags = "-s -w -X github.com/bryceallison/quire/internal/cli.Version=#{version}"
+    ldflags = "-X github.com/bryceallison/quire/internal/cli.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/quire"
   end
 
@@ -17,7 +17,7 @@ class Quire < Formula
     assert_match version.to_s, shell_output("#{bin}/quire --version")
 
     (testpath/"book").mkpath
-    system Formula["ffmpeg"].opt_bin/"ffmpeg", "-v", "error", "-f", "lavfi",
+    system formula_opt_bin("ffmpeg")/"ffmpeg", "-v", "error", "-f", "lavfi",
            "-i", "sine=duration=1", "-c:a", "alac",
            "-metadata", "title=Chapter One", "-metadata", "album=Test Book",
            "-metadata", "track=1", testpath/"book/1-01 Chapter One.m4a"
